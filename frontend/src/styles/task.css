@@ -1,0 +1,41 @@
+.modal-head h3 { display: flex; align-items: center; font-size: 14px; font-weight: 600; min-width: 0; }
+.modal-head .pill { margin-left: 4px; }
+textarea.title-input { resize: none; overflow: hidden; line-height: 1.3; font-family: inherit; }
+.title-input:disabled { background: transparent; color: var(--text); }
+.section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.section-head h5, .comments h5 { display: flex; align-items: center; gap: 7px; font-size: 13px; }
+.checklist { display: flex; flex-direction: column; gap: 6px; }
+.checklist ul { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+.check-item { display: flex; align-items: center; gap: 8px; padding: 2px 4px; border-radius: 8px; }
+.check-item:hover { background: var(--surface-2); }
+.check-item input[type='checkbox'] { width: 16px; height: 16px; accent-color: var(--primary); flex: none; cursor: pointer; }
+.check-text { flex: 1; border-color: transparent; background: transparent; padding: 6px 8px; font-size: 13px; }
+.check-text:hover:not(:disabled) { border-color: var(--border); }
+.check-text:disabled { background: transparent; }
+.check-item.is-done .check-text { text-decoration: line-through; color: var(--muted); }
+.check-item .icon-btn { opacity: 0; }
+.check-item:hover .icon-btn { opacity: 1; }
+.checklist-add { display: flex; gap: 8px; align-items: center; }
+.checklist-add input { flex: 1; }
+.add-task.left { justify-content: flex-start; padding-left: 6px; }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-top: 6px; }
+.tab { display: inline-flex; align-items: center; gap: 6px; padding: 9px 12px; color: var(--muted); font-weight: 600; font-size: 13px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab.is-active { color: var(--primary); border-color: var(--primary); }
+.tab .count { background: var(--surface-2); border-radius: 99px; padding: 0 7px; font-size: 11px; }
+.comment-actions { margin-left: auto; display: flex; gap: 2px; opacity: 0; transition: opacity .15s; }
+.comment:hover .comment-actions { opacity: 1; }
+.comment-form { align-items: flex-end; margin-top: 14px; }
+.comment-form textarea { flex: 1; resize: none; min-height: 40px; }
+.history { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
+.history li { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.history p { flex: 1; color: var(--text-2); }
+.history strong { color: var(--text); }
+.task-meta { display: flex; flex-direction: column; gap: 2px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; }
+.due-hint { margin-left: 6px; text-transform: none; letter-spacing: 0; padding: 1px 6px; border-radius: 5px; }
+.due-hint.due-overdue, .due-hint.due-today { background: var(--high-soft); color: var(--high); }
+.due-hint.due-soon { background: var(--medium-soft); color: var(--medium); }
+.assignee { width: 100%; }
+.assignee:disabled { cursor: default; }
+.assignee-check { margin-left: auto; flex: none; }
+.seg-btn:disabled { cursor: default; }

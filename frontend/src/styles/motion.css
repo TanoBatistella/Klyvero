@@ -1,0 +1,33 @@
+@keyframes fade { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes modal-in { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+@keyframes modal-out { to { opacity: 0; transform: translateY(8px) scale(.98); } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(-4px) scale(.97); } }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 12px); } }
+@keyframes card-in { from { opacity: 0; transform: translateY(6px) scale(.98); } }
+
+.overlay.is-closing { animation: fade-out .16s ease-in forwards; }
+.overlay.is-closing .modal { animation: modal-out .16s ease-in forwards; }
+
+.menu-pop, .dropdown { animation: pop-in .16s ease-out; transform-origin: top right; }
+.menu-left { transform-origin: top left; }
+
+.page-enter { display: flex; flex-direction: column; gap: 16px; flex: 1; min-width: 0; min-height: 0; animation: rise .28s ease-out; }
+
+.card { animation: card-in .22s ease-out backwards; }
+.card:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(29, 39, 51, .09); }
+.card.is-dragging { transform: rotate(1.5deg) scale(.98); }
+
+.btn:active, .icon-btn:active { transform: scale(.96); }
+.btn, .icon-btn { transition: background .15s, box-shadow .15s, opacity .15s, transform .1s; }
+
+.project-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(29, 39, 51, .08); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
