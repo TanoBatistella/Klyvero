@@ -3,18 +3,21 @@ import { useNavigate } from 'react-router-dom';
 import { Mail, MoreHorizontal, Pencil, Plus, ShieldCheck, Trash2 } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { useApp } from '../../context/appContext.js';
+import { useConfirm } from '../../context/confirmContext.js';
 import { Avatar, Menu, Modal, ProgressBar } from '../../components/ui.jsx';
 import { PALETTE } from '../../lib/constants.js';
 
 export default function Team() {
   const { users, notify, refresh, currentUser } = useApp();
   const navigate = useNavigate();
+  const confirm = useConfirm();
   const [editing, setEditing] = useState(null);
   const isAdmin = currentUser?.is_admin;
   const maxOpen = Math.max(1, ...users.map((u) => u.open_tasks));
 
   async function remove(u) {
-    if (!confirm(`¿Eliminar a ${u.name}? Se lo quitará de sus tareas y proyectos. No se puede deshacer.`)) return;
+    const ok = await confirm({ title: 'Eliminar miembro', message: `${u.name} va a dejar de tener acceso y se lo va a quitar de sus tareas y proyectos.` });
+    if (!ok) return;
     try {
       await api.del(`/users/${u.id}`);
       notify('Miembro eliminado');

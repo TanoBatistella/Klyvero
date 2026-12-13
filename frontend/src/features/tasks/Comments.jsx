@@ -3,11 +3,19 @@ import { Pencil, Send, Trash2 } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { Avatar } from '../../components/ui.jsx';
 import { timeAgo } from '../../lib/dates.js';
+import { useConfirm } from '../../context/confirmContext.js';
 
 export default function Comments({ task, me, run }) {
   const [body, setBody] = useState('');
   const [editing, setEditing] = useState(null);
   const endRef = useRef(null);
+  const confirm = useConfirm();
+
+  async function removeComment(c) {
+    if (await confirm({ title: 'Eliminar comentario', message: 'Se va a eliminar este comentario.' })) {
+      run(() => api.del(`/comments/${c.id}`));
+    }
+  }
 
   async function send(e) {
     e.preventDefault();
@@ -43,7 +51,7 @@ export default function Comments({ task, me, run }) {
                       <button className="icon-btn sm" onClick={() => setEditing({ id: c.id, body: c.body })} aria-label="Editar comentario"><Pencil size={13} /></button>
                       <button
                         className="icon-btn sm"
-                        onClick={() => confirm('¿Eliminar el comentario?') && run(() => api.del(`/comments/${c.id}`))}
+                        onClick={() => removeComment(c)}
                         aria-label="Eliminar comentario"
                       >
                         <Trash2 size={13} />

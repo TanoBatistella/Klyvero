@@ -3,6 +3,7 @@ import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api } from '../../lib/api.js';
 import { useApp } from '../../context/appContext.js';
 import { canManageProject } from '../../lib/permissions.js';
+import { useConfirm } from '../../context/confirmContext.js';
 import { PRIORITY } from '../../lib/constants.js';
 import { dueState, parseDate } from '../../lib/dates.js';
 import TaskModal from '../tasks/TaskModal.jsx';
@@ -23,6 +24,7 @@ export default function BoardPage() {
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
   const { notify, refresh, currentUser } = useApp();
+  const confirm = useConfirm();
   const [board, setBoard] = useState(null);
   const [sort, setSort] = useState('position');
   const [filters, setFilters] = useState(EMPTY_FILTERS);
@@ -97,7 +99,11 @@ export default function BoardPage() {
 
   const cardActions = {
     open: (taskId) => setParams({ task: String(taskId) }),
-    remove: (t) => confirm(`¿Eliminar "${t.title}"? No se puede deshacer.`) && act(api.del(`/tasks/${t.id}`), 'Tarea eliminada'),
+    remove: async (t) => {
+      if (await confirm({ title: 'Eliminar tarea', message: `Se va a eliminar "${t.title}" con sus comentarios y checklist.` })) {
+        act(api.del(`/tasks/${t.id}`), 'Tarea eliminada');
+      }
+    },
     moveTo: (t, columnId) => act(api.post(`/tasks/${t.id}/move`, { column_id: columnId, position: 9999 })),
     complete: (t) => act(api.post(`/tasks/${t.id}/complete`), '¡Tarea lista!'),
     reopen: (t) => act(api.post(`/tasks/${t.id}/reopen`)),
@@ -116,8 +122,12 @@ export default function BoardPage() {
       setBoard((b) => ({ ...b, columns: order.map((cid) => b.columns.find((c) => c.id === cid)) }));
       act(api.post(`/projects/${project.id}/columns/order`, { order }));
     },
-    onDelete: (col, n) => confirm(`¿Eliminar la columna "${col.name}"${n ? ` y sus ${n} tareas` : ''}? No se puede deshacer.`)
-      && act(api.del(`/columns/${col.id}`), 'Columna eliminada'),
+    onDelete: async (col, n) => {
+      const message = n
+        ? `Se va a eliminar la columna "${col.name}" junto con sus ${n} ${n === 1 ? 'tarea' : 'tareas'}.`
+        : `Se va a eliminar la columna "${col.name}".`;
+      if (await confirm({ title: 'Eliminar columna', message })) act(api.del(`/columns/${col.id}`), 'Columna eliminada');
+    },
   };
 
   async function addColumn(e) {
@@ -128,7 +138,8 @@ export default function BoardPage() {
   }
 
   async function deleteProject() {
-    if (!confirm(`¿Eliminar el proyecto "${project.name}" con todas sus tareas? No se puede deshacer.`)) return;
+    const ok = await confirm({ title: 'Eliminar proyecto', message: `Se va a eliminar "${project.name}" con todas sus columnas y tareas.` });
+    if (!ok) return;
     try {
       await api.del(`/projects/${project.id}`);
       await refresh();

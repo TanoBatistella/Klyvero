@@ -7,6 +7,9 @@
 .btn-primary:hover:not(:disabled) { background: var(--primary-600); }
 .btn-soft { background: var(--surface); border: 1px solid var(--border); color: var(--text-2); }
 .btn-soft:hover, .btn-soft.is-on { background: var(--primary-soft); color: var(--primary-600); border-color: #cdd9e6; }
+.btn-danger { background: var(--high); color: #fff; box-shadow: 0 6px 16px rgba(179, 93, 93, .28); }
+.btn-danger:hover:not(:disabled) { background: #9c4c4c; }
+.push-right { margin-left: auto; }
 .btn-ghost { color: var(--text-2); }
 .btn-ghost:hover { background: var(--surface-2); }
 .btn-ghost.danger { color: var(--high); }
@@ -143,3 +146,11 @@ input:disabled, select:disabled, textarea:disabled { background: var(--surface-2
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; }
 .span-2 { grid-column: span 2; }
 .admin-tag { display: inline-flex; align-items: center; gap: 5px; color: var(--primary); font-weight: 600; }
+
+.confirm-body { display: flex; gap: 14px; align-items: flex-start; }
+.confirm-body p { color: var(--text); line-height: 1.5; }
+.confirm-body small { display: block; margin-top: 4px; color: var(--muted); font-size: 12.5px; }
+.confirm-icon {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  background: var(--high-soft); color: var(--high);
+}

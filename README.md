@@ -1,140 +1,153 @@
+<div align="center">
+
+<img src="frontend/public/favicon.svg" width="72" alt="Logo de Klyvero" />
+
 # Klyvero
 
-Gestor de tareas para equipos: proyectos, tableros por columnas, tareas con prioridad, fecha límite,
-responsables, etiquetas, checklist y comentarios. La idea de Klyvero es **arrancar el día por lo
-importante** (Mi foco) y **cargar tareas tan rápido como se escriben** (carga rápida con atajos).
+**Gestión de tareas para equipos, sin vueltas.**
 
-**Stack:** React 18 + Vite · Node.js + Express · PostgreSQL 16
+Organizá proyectos en tableros, repartí el trabajo y sabé cada mañana qué es lo importante.
 
-## Probarlo en tu máquina
+[**▶ Probar la demo**](#demo) · [Funcionalidades](#qué-podés-hacer) · [Instalarlo en tu compu](#instalarlo-en-tu-compu) · [Tecnologías](#tecnologías)
 
-Requisitos: **Node 22+** y **Docker Desktop** abierto.
+![React](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169e1?logo=postgresql&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-6-646cff?logo=vite&logoColor=white)
 
-```bash
-npm run setup   # una sola vez: instala dependencias y levanta PostgreSQL en Docker (puerto 5433)
-npm run dev     # API en :4000 + web en http://localhost:5173
+</div>
+
+---
+
+## Demo
+
+Probalo directamente desde el navegador, sin instalar nada:
+
+**👉 DEMO_URL**
+
+En la pantalla de ingreso tocá **“Probá la demo”** y entrás con un clic. Podés crear, mover y borrar
+lo que quieras: los datos de ejemplo se restauran solos cada 24 horas.
+
+> La demo corre en un servidor gratuito que se duerme cuando nadie la usa. Si tarda en abrir,
+> esperá unos segundos: se está despertando.
+
+## Qué podés hacer
+
+**🎯 Mi foco.** Al entrar ves tus tareas ordenadas por urgencia: *atrasadas*, *para hoy*, *próximos
+días* y *más adelante*. Las marcás como listas con un clic, sin abrir el tablero.
+
+**⚡ Carga rápida con atajos.** Escribí la tarea en un solo renglón y Klyvero completa los campos por vos:
+
+```
+Armar brief para la agencia !alta @camila #ads /viernes
 ```
 
-Usuarios de ejemplo (contraseña `klyvero123` para todos):
-
-| Usuario | Nombre | Rol |
+| Atajo | Qué hace | Ejemplos |
 |---|---|---|
-| `tiziano` | Tiziano Ruiz | Administrador |
-| `camila` | Camila Fernández | Miembro |
-| `sofia` | Sofía Gómez | Miembro |
-| `martin` | Martín Rodríguez | Miembro |
-| `valentina` | Valentina López | Miembro |
-| `lucas` | Lucas Pereyra | Miembro |
+| `!` | Prioridad | `!alta` `!media` `!baja` |
+| `@` | Responsable | `@valentina` |
+| `#` | Etiqueta | `#diseño` |
+| `/` | Fecha límite | `/hoy` `/mañana` `/viernes` `/20` `/15-1` |
 
-Todos los datos viven en PostgreSQL: no hay datos simulados en el frontend.
+**🗂️ Tableros por proyecto.** Columnas a tu medida (*Por hacer → En marcha → En revisión → Listo*),
+tarjetas que se arrastran, filtros por persona, prioridad o vencidas, y un botón de *Mis tareas*.
 
-| Comando (desde la raíz) | Qué hace |
+**📝 Tareas completas.** Prioridad, fecha límite, varios responsables, etiquetas, checklist,
+comentarios e historial de cambios. Todo se guarda solo.
+
+**📅 Calendario** con las fechas límite del equipo y **👥 Equipo** con la carga de trabajo de cada persona.
+
+**🔒 Permisos claros.** Proyectos públicos o privados, dueños, miembros y administradores.
+
+## Instalarlo en tu compu
+
+Necesitás [Node.js 22+](https://nodejs.org) y [Docker Desktop](https://www.docker.com/products/docker-desktop/) abierto.
+
+```bash
+git clone https://github.com/TanoBatistella/Klyvero.git
+cd Klyvero
+npm run setup     # instala todo y levanta la base de datos
+npm run dev       # abre la app en http://localhost:5173
+```
+
+Entrá con el usuario **`tiziano`** y la contraseña **`klyvero123`** (administrador).
+También existen `camila`, `sofia`, `martin`, `valentina` y `lucas`, con la misma contraseña.
+
+<details>
+<summary>Otros comandos</summary>
+
+| Comando | Qué hace |
 |---|---|
-| `npm run setup` | Instala todo y levanta la base en Docker |
-| `npm run dev` | API + web con recarga automática |
-| `npm run db:reset` | Borra la base y vuelve a cargar los datos de ejemplo |
-| `npm run lint` | Revisa el código con ESLint |
-| `npm test` | Pruebas de la API y del frontend |
-| `npm run check` | Lint + pruebas + build (lo mismo que corre la CI) |
-| `npm run build` | Genera la web para producción en `frontend/dist` |
+| `npm run db:reset` | Vuelve la base a los datos de ejemplo |
+| `npm test` | Corre las pruebas de la API y del frontend |
+| `npm run lint` | Revisa el estilo del código |
+| `npm run check` | Lint + pruebas + build, lo mismo que corre GitHub en cada push |
+| `npm run build` | Genera la versión de producción de la web |
 
-**Sin Docker:** creá una base `klyvero` en tu PostgreSQL, ajustá `DATABASE_URL` en `backend/.env`
-(copiá `backend/.env.example`) y ejecutá `npm run db:reset`.
+¿Ya tenés PostgreSQL instalado y no querés usar Docker? Creá una base `klyvero`, copiá
+`backend/.env.example` a `backend/.env`, ajustá `DATABASE_URL` y corré `npm run db:reset`.
 
-## Publicarlo (demo pública)
+</details>
 
-El repo incluye un `Dockerfile` (un solo servicio: la API sirve también la web) y un `render.yaml`
-para [Render](https://render.com):
+## Tecnologías
 
-1. En Render: **New → Blueprint** y elegí este repositorio.
-2. Render crea la base PostgreSQL y el servicio web. Al primer arranque se crean las tablas y los datos de ejemplo.
-3. Compartí la URL `https://klyvero-xxxx.onrender.com`.
+| Parte | Tecnología |
+|---|---|
+| **Frontend** | React 18, Vite, React Router, Lucide (íconos), CSS propio sin frameworks |
+| **Backend** | Node.js 22, Express, autenticación por token con contraseñas cifradas (scrypt) |
+| **Base de datos** | PostgreSQL 16 |
+| **Calidad** | ESLint, pruebas con `node:test` y Vitest, GitHub Actions |
+| **Despliegue** | Docker y Render |
 
-Con `DEMO_MODE=true` la pantalla de ingreso muestra un acceso de prueba con un clic, no se pueden
-cambiar contraseñas ni borrar usuarios, y los datos se restauran cada 24 h (`DEMO_RESET_HOURS`).
-
-> En el plan gratuito el servicio se duerme tras 15 minutos sin uso (la primera visita tarda ~1 minuto)
-> y la base gratuita vence a los 30 días.
-
-### Variables de entorno (backend)
-
-| Variable | Por defecto | Uso |
-|---|---|---|
-| `PORT` | `4000` | Puerto HTTP |
-| `DATABASE_URL` | base local de Docker | Conexión a PostgreSQL |
-| `DATABASE_SSL` | `false` | Activa SSL (bases externas) |
-| `CORS_ORIGIN` | cualquiera | Orígenes permitidos, separados por coma |
-| `SESSION_DAYS` | `30` | Duración de la sesión |
-| `AUTO_INIT_DB` | `true` en producción | Crea tablas y datos si la base está vacía |
-| `DEMO_MODE` | `false` | Modo demo pública |
-| `DEMO_RESET_HOURS` | `24` | Cada cuánto se restaura la demo |
-| `STATIC_DIR` | `frontend/dist` en producción | Carpeta de la web compilada |
-
-## Estructura
+### Cómo está organizado
 
 ```
 Klyvero/
-├── db/                       01_schema.sql (tablas) · 02_seed.sql (datos de ejemplo)
-├── backend/                  API REST · Express + pg
-│   ├── src/
-│   │   ├── server.js         arranque: espera la base, la inicializa si hace falta y escucha
-│   │   ├── app.js            Express: middlewares, rutas y web compilada
-│   │   ├── config.js · db.js
-│   │   ├── database/         creación y carga de la base
-│   │   ├── lib/              validaciones, contraseñas (scrypt), límite de intentos, errores HTTP
-│   │   ├── middleware/       sesión, modo demo y manejo de errores
-│   │   ├── services/         reglas de acceso y lógica de tareas
-│   │   └── routes/           auth, users, projects, columns, tasks, comments, checklist, dashboard
-│   ├── scripts/db-reset.js
-│   └── test/                 pruebas de integración contra una base "klyvero_test" aparte
-├── frontend/                 React + Vite + React Router
+├── frontend/          La web (React)
 │   └── src/
-│       ├── lib/              cliente de API, fechas, carga rápida, permisos
-│       ├── context/          sesión y datos compartidos
-│       ├── components/       UI reutilizable, logo, menú lateral y barra superior
-│       ├── features/         una carpeta por pantalla: home, board, tasks, projects, calendar, team, account
-│       └── styles/           CSS por área + animaciones
-├── .github/workflows/ci.yml  lint, pruebas y build en cada push
-├── Dockerfile · render.yaml  despliegue
-└── docker-compose.yml        PostgreSQL para desarrollo
+│       ├── features/  Una carpeta por pantalla: inicio, tablero, tareas, proyectos, calendario, equipo
+│       ├── components/ Piezas reutilizables: botones, modales, menú lateral
+│       ├── lib/       Conexión con la API, fechas y el intérprete de atajos
+│       └── styles/    Estilos y animaciones
+├── backend/           La API (Express)
+│   └── src/
+│       ├── routes/    Endpoints: proyectos, tareas, comentarios, usuarios…
+│       ├── services/  Reglas de negocio y permisos
+│       ├── middleware/ Sesión, errores y modo demo
+│       └── lib/       Validaciones y seguridad
+└── db/                Tablas y datos de ejemplo (SQL)
 ```
 
-**Flujo:** el navegador llama a `/api` (en desarrollo Vite hace de proxy a :4000; en producción es el
-mismo servidor). La API valida el token, chequea permisos y consulta PostgreSQL.
+En desarrollo, la web (puerto 5173) le habla a la API (puerto 4000). En producción, un único
+servidor entrega las dos cosas.
 
-## Lo propio de Klyvero
+## Publicar tu propia copia
 
-- **Mi foco:** tus tareas abiertas agrupadas en *Atrasadas · Para hoy · Próximos días · Más adelante*,
-  con un círculo para marcarlas como listas sin entrar al tablero.
-- **Carga rápida con atajos** en cada columna, con vista previa mientras escribís:
-  `Armar brief !alta @camila #ads /viernes`
+El repositorio ya trae todo lo necesario para ponerlo en internet gratis con [Render](https://render.com):
 
-  | Atajo | Ejemplos |
-  |---|---|
-  | Prioridad | `!alta` `!media` `!baja` (`!urgente` = alta) |
-  | Responsable | `@valentina` (usuario o nombre) |
-  | Etiqueta | `#diseño` |
-  | Fecha | `/hoy` `/mañana` `/pasado` `/viernes` `/20` (día del mes) `/15-1` (día-mes) |
+1. Hacé un fork de este repositorio.
+2. En Render elegí **New → Blueprint** y seleccioná tu fork.
+3. Render crea la base de datos y la app. En unos minutos tenés tu link.
 
-- **Tarjetas claras:** franja de color por prioridad, fecha amigable, avance del checklist, comentarios
-  y responsables. El detalle se guarda solo e incluye historial de cambios.
-- **Mis tareas** en cada tablero y la tecla **`/`** para buscar desde cualquier pantalla.
+<details>
+<summary>Variables de configuración</summary>
 
-## Permisos
+| Variable | Valor por defecto | Para qué sirve |
+|---|---|---|
+| `DATABASE_URL` | base local | Conexión a PostgreSQL |
+| `PORT` | `4000` | Puerto del servidor |
+| `DEMO_MODE` | `false` | Muestra el acceso de prueba, bloquea cambios de contraseña y borrado de usuarios |
+| `DEMO_RESET_HOURS` | `24` | Cada cuánto se restauran los datos en modo demo |
+| `AUTO_INIT_DB` | `true` en producción | Crea las tablas si la base está vacía |
+| `DATABASE_SSL` | `false` | Conexión cifrada a bases externas |
+| `CORS_ORIGIN` | cualquiera | Dominios que pueden usar la API |
+| `SESSION_DAYS` | `30` | Duración de la sesión |
 
-| Quién | Puede |
-|---|---|
-| Administrador | Gestionar el equipo y todos los proyectos |
-| Dueño del proyecto | Editarlo, eliminarlo y elegir miembros |
-| Miembro | Crear, editar y mover tareas y columnas |
-| Resto del equipo | Ver proyectos **públicos** en solo lectura y comentar |
+</details>
 
-Los proyectos privados solo los ven sus miembros. Contraseñas con scrypt, sesiones de 30 días y
-bloqueo de 15 minutos tras 8 intentos fallidos.
+---
 
-## API
-
-`POST /api/auth/login|logout|password` · `GET /api/auth/me` · `/api/users` ·
-`/api/projects` (+ `/:id/board`, `/:id/columns`, `/:id/columns/order`) · `/api/columns/:id` ·
-`/api/tasks` (+ `/:id/move`, `/:id/complete`, `/:id/reopen`, `/:id/comments`, `/:id/checklist`) ·
-`/api/comments/:id` · `/api/checklist/:id` · `GET /api/dashboard` · `GET /api/activity` · `GET /api/health`
+<div align="center">
+Hecho por <a href="https://github.com/TanoBatistella">Tiziano Batistella</a>
+</div>

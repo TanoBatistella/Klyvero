@@ -38,6 +38,7 @@ export function PriorityBadge({ priority, short }) {
 }
 
 const EXIT_MS = 160;
+const openModals = [];
 
 export function Modal({ title, onClose, children, width = 560, footer }) {
   const [closing, setClosing] = useState(false);
@@ -46,8 +47,20 @@ export function Modal({ title, onClose, children, width = 560, footer }) {
     setTimeout(onClose, EXIT_MS);
   }, [onClose]);
 
+  const idRef = useRef(Symbol('modal'));
+
   useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && requestClose();
+    const id = idRef.current;
+    openModals.push(id);
+    return () => openModals.splice(openModals.indexOf(id), 1);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== 'Escape' || openModals[openModals.length - 1] !== idRef.current) return;
+      e.stopImmediatePropagation();
+      requestClose();
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [requestClose]);
@@ -63,7 +76,7 @@ export function Modal({ title, onClose, children, width = 560, footer }) {
           <button className="icon-btn" onClick={requestClose} aria-label="Cerrar"><X size={18} /></button>
         </header>
         <div className="modal-body">{children}</div>
-        {footer && <footer className="modal-foot">{footer}</footer>}
+        {footer && <footer className="modal-foot">{typeof footer === 'function' ? footer(requestClose) : footer}</footer>}
       </div>
     </div>
   );

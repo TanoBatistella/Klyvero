@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { CheckCircle2, History, Lock, MessageSquare, RotateCcw, Trash2 } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { useApp } from '../../context/appContext.js';
+import { useConfirm } from '../../context/confirmContext.js';
 import { Modal } from '../../components/ui.jsx';
 import { DUE_LABEL, dueState, formatDate, timeAgo } from '../../lib/dates.js';
 import { AssigneesField, ColumnField, DueField, PriorityField, TagsField } from './fields.jsx';
@@ -13,6 +14,7 @@ const mergeUsers = (a, b) => [...a, ...b.filter((u) => !a.some((x) => x.id === u
 
 export default function TaskDetail({ taskId, columns, members, onClose, onChanged }) {
   const { currentUser, notify, refresh } = useApp();
+  const confirm = useConfirm();
   const [task, setTask] = useState(null);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -87,7 +89,8 @@ export default function TaskDetail({ taskId, columns, members, onClose, onChange
   }
 
   async function remove() {
-    if (!confirm(`¿Eliminar "${task.title}"? No se puede deshacer.`)) return;
+    const ok = await confirm({ title: 'Eliminar tarea', message: `Se va a eliminar "${task.title}" con sus comentarios y checklist.` });
+    if (!ok) return;
     try {
       await api.del(`/tasks/${taskId}`);
       notify('Tarea eliminada');
