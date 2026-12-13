@@ -8,7 +8,7 @@
 
 Organizá proyectos en tableros, repartí el trabajo y sabé cada mañana qué es lo importante.
 
-[**▶ Probar la demo**](#demo) · [Funcionalidades](#qué-podés-hacer) · [Instalarlo en tu compu](#instalarlo-en-tu-compu) · [Tecnologías](#tecnologías)
+[**▶ Probar la demo**](https://klyvero.onrender.com) · [Funcionalidades](#qué-podés-hacer) · [Instalarlo en tu compu](#instalarlo-en-tu-compu) · [Tecnologías](#tecnologías)
 
 ![React](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white)
@@ -24,7 +24,7 @@ Organizá proyectos en tableros, repartí el trabajo y sabé cada mañana qué e
 
 Probalo directamente desde el navegador, sin instalar nada:
 
-**👉 DEMO_URL**
+**👉 [klyvero.onrender.com](https://klyvero.onrender.com)**
 
 En la pantalla de ingreso tocá **“Probá la demo”** y entrás con un clic. Podés crear, mover y borrar
 lo que quieras: los datos de ejemplo se restauran solos cada 24 horas.
