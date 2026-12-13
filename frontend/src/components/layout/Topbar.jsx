@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { MessageSquare, Search } from 'lucide-react';
+import { Menu as MenuIcon, MessageSquare, Search } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { useApp } from '../../context/appContext.js';
 import { Avatar, PriorityBadge } from '../ui.jsx';
 import { formatShort, timeAgo } from '../../lib/dates.js';
 
-export default function Topbar() {
+export default function Topbar({ onMenu }) {
   const { currentUser, activity } = useApp();
   const navigate = useNavigate();
   const [q, setQ] = useState('');
@@ -48,6 +48,9 @@ export default function Topbar() {
 
   return (
     <header className="topbar" ref={ref}>
+      <button className="menu-toggle" onClick={onMenu} aria-label="Abrir menú">
+        <MenuIcon size={20} />
+      </button>
       <div className="search">
         <Search size={17} />
         <input

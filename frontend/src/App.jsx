@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Sidebar from './components/layout/Sidebar.jsx';
 import Topbar from './components/layout/Topbar.jsx';
@@ -14,6 +14,8 @@ import { useApp } from './context/appContext.js';
 export default function App() {
   const { me, authChecked, error, loaded, toast, refresh } = useApp();
   const location = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const closeMobile = useCallback(() => setMobileOpen(false), []);
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem('klyvero:collapsed') === '1');
 
   const toggle = () => setCollapsed((c) => {
@@ -28,9 +30,9 @@ export default function App() {
 
   return (
     <div className={`shell ${collapsed ? 'is-collapsed' : ''}`}>
-      <Sidebar collapsed={collapsed} onToggle={toggle} />
+      <Sidebar collapsed={collapsed} onToggle={toggle} mobileOpen={mobileOpen} onMobileClose={closeMobile} />
       <main className="main">
-        <Topbar />
+        <Topbar onMenu={() => setMobileOpen(true)} />
         {error ? (
           <ConnectionError error={error} onRetry={refresh} />
         ) : !loaded ? (
