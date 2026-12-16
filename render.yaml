@@ -9,6 +9,8 @@ services:
     name: klyvero
     runtime: docker
     plan: free
+    branch: main
+    autoDeployTrigger: commit
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
