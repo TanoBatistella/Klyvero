@@ -1,5 +1,7 @@
 import { Router } from 'express';
-import { query } from '../db.js';
+import { query, runInSchema } from '../db.js';
+import { config } from '../config.js';
+import { createDemoSpace, dropDemoSpace } from '../services/demo.js';
 import { wrap, HttpError } from '../lib/http.js';
 import * as v from '../lib/validate.js';
 import { hashPassword, verifyPassword, sha256 } from '../lib/passwords.js';
@@ -25,13 +27,19 @@ r.post('/login', wrap(async (req, res) => {
   }
   limiter.reset(key);
   delete user.password_hash;
-  res.json({ token: await createSession(user.id), user });
+  if (!config.demoMode) return res.json({ token: await createSession(user.id), user });
+
+  // Demo pública: cada ingreso arranca en una copia nueva y propia de los datos de ejemplo.
+  const space = await createDemoSpace();
+  const token = await runInSchema(space.schema, () => createSession(user.id));
+  res.json({ token: `${space.id}.${token}`, user, demo: true });
 }));
 
 r.get('/me', requireAuth, (req, res) => res.json(req.user));
 
 r.post('/logout', requireAuth, wrap(async (req, res) => {
   await destroySession(req.token);
+  if (req.demoSpace) await dropDemoSpace(req.demoSpace);
   res.status(204).end();
 }));
 

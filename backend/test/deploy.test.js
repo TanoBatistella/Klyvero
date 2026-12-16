@@ -45,6 +45,27 @@ describe('modo demo', () => {
     const r = await admin.patch('/users/2', { role: 'Diseño' });
     assert.equal(r.status, 200);
   });
+
+  test('cada ingreso trabaja en su propia copia de los datos', async () => {
+    const other = api.as(await api.login('tiziano'));
+    const created = await admin.post('/projects', { name: 'Solo mío' });
+    assert.equal(created.status, 201);
+    const mine = (await admin.get('/projects')).body.map((p) => p.name);
+    const theirs = (await other.get('/projects')).body.map((p) => p.name);
+    assert.ok(mine.includes('Solo mío'));
+    assert.ok(!theirs.includes('Solo mío'));
+    const camila = (await other.get('/users')).body.find((u) => u.id === 2);
+    assert.notEqual(camila.role, 'Diseño');
+  });
+
+  test('los tokens sin copia propia no sirven y al salir se borra la copia', async () => {
+    const token = await api.login('camila');
+    const [space, raw] = token.split('.');
+    assert.equal((await api.as(raw).get('/auth/me')).status, 401);
+    assert.equal((await api.as(token).post('/auth/logout')).status, 204);
+    assert.equal((await api.as(token).get('/auth/me')).status, 401);
+    assert.match(space, /^[a-f0-9]{12}$/);
+  });
 });
 
 describe('frontend publicado', () => {

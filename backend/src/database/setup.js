@@ -7,6 +7,11 @@ import { sslOption } from '../config.js';
 const SQL_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../db');
 const SQL_FILES = ['01_schema.sql', '02_seed.sql'];
 
+export async function readSchemaSql() {
+  const parts = await Promise.all(SQL_FILES.map((file) => readFile(path.join(SQL_DIR, file), 'utf8')));
+  return parts.join('\n');
+}
+
 async function withClient(connectionString, fn) {
   const client = new pg.Client({ connectionString, ssl: sslOption(connectionString) });
   await client.connect();

@@ -15,7 +15,8 @@ export const config = {
   sessionDays: Number(process.env.SESSION_DAYS) || 30,
   autoInitDb: flag(process.env.AUTO_INIT_DB, isProduction),
   demoMode: flag(process.env.DEMO_MODE),
-  demoResetHours: Number(process.env.DEMO_RESET_HOURS) || 24,
+  demoIdleHours: Number(process.env.DEMO_IDLE_HOURS) || 6,
+  demoMaxSpaces: Number(process.env.DEMO_MAX_SPACES) || 200,
   staticDir: process.env.STATIC_DIR
     ?? (isProduction ? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../frontend/dist') : null),
 };

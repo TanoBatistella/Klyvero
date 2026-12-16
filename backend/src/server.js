@@ -2,6 +2,7 @@ import { createApp } from './app.js';
 import { config } from './config.js';
 import { pool } from './db.js';
 import { applySchema } from './database/setup.js';
+import { pruneDemoSpaces } from './services/demo.js';
 
 async function waitForDb(retries = 15) {
   for (let attempt = 1; attempt <= retries; attempt++) {
@@ -28,15 +29,14 @@ async function ensureSchema() {
   await applySchema(config.databaseUrl);
 }
 
-function scheduleDemoReset() {
+function scheduleDemoCleanup() {
   if (!config.demoMode) return;
-  const every = config.demoResetHours * 60 * 60 * 1000;
-  setInterval(() => {
-    applySchema(config.databaseUrl)
-      .then(() => console.log('Demo: datos de ejemplo restaurados'))
-      .catch((err) => console.error(`✖ No se pudo restaurar la demo: ${err.message}`));
-  }, every).unref();
-  console.log(`Demo: los datos se restauran cada ${config.demoResetHours} h`);
+  const prune = () => pruneDemoSpaces()
+    .then((n) => n && console.log(`Demo: ${n} copia(s) inactiva(s) eliminada(s)`))
+    .catch((err) => console.error(`✖ No se pudieron limpiar demos viejas: ${err.message}`));
+  prune();
+  setInterval(prune, 15 * 60 * 1000).unref();
+  console.log(`Demo: cada visita tiene su copia de los datos; se borra tras ${config.demoIdleHours} h sin uso`);
 }
 
 function listen(app) {
@@ -57,8 +57,10 @@ function listen(app) {
 try {
   await waitForDb();
   await ensureSchema();
+  // En la demo los datos base se restauran al arrancar: los visitantes solo tocan su propia copia.
+  if (config.demoMode) await applySchema(config.databaseUrl);
   listen(createApp());
-  scheduleDemoReset();
+  scheduleDemoCleanup();
 } catch (err) {
   console.error(`✖ ${err.message}`);
   process.exit(1);

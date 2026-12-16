@@ -26,8 +26,9 @@ Probalo directamente desde el navegador, sin instalar nada:
 
 **👉 [klyvero.onrender.com](https://klyvero.onrender.com)**
 
-En la pantalla de ingreso tocá **“Probá la demo”** y entrás con un clic. Podés crear, mover y borrar
-lo que quieras: los datos de ejemplo se restauran solos cada 24 horas.
+En la pantalla de ingreso tocá **“Probá la demo”** y entrás con un clic. Cada visita recibe su propia
+copia de los datos de ejemplo: podés crear, mover y borrar lo que quieras sin afectar a nadie más.
+(También podés ingresar como otro integrante, por ejemplo `camila`, con la contraseña `klyvero123`.)
 
 > La demo corre en un servidor gratuito que se duerme cuando nadie la usa. Si tarda en abrir,
 > esperá unos segundos: se está despertando.
@@ -138,7 +139,8 @@ El repositorio ya trae todo lo necesario para ponerlo en internet gratis con [Re
 | `DATABASE_URL` | base local | Conexión a PostgreSQL |
 | `PORT` | `4000` | Puerto del servidor |
 | `DEMO_MODE` | `false` | Muestra el acceso de prueba, bloquea cambios de contraseña y borrado de usuarios |
-| `DEMO_RESET_HOURS` | `24` | Cada cuánto se restauran los datos en modo demo |
+| `DEMO_IDLE_HOURS` | `6` | En modo demo, tras cuántas horas sin uso se borra la copia de un visitante |
+| `DEMO_MAX_SPACES` | `200` | En modo demo, cuántas copias de visitantes se guardan como máximo |
 | `AUTO_INIT_DB` | `true` en producción | Crea las tablas si la base está vacía |
 | `DATABASE_SSL` | `false` | Conexión cifrada a bases externas |
 | `CORS_ORIGIN` | cualquiera | Dominios que pueden usar la API |

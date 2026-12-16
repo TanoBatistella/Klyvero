@@ -20,23 +20,27 @@ export default function Login() {
     api.get('/health').then((h) => setDemo(Boolean(h?.demo))).catch(() => {});
   }, []);
 
-  function fillDemo() {
-    setUsername(DEMO_USER);
-    setPassword(DEMO_PASSWORD);
-    setError('');
-  }
-
-  async function submit(e) {
-    e.preventDefault();
-    if (!username.trim() || !password) return setError('Completá usuario y contraseña');
+  async function enter(user, pass) {
     setBusy(true);
     setError('');
     try {
-      await login(username.trim(), password);
+      await login(user, pass);
     } catch (err) {
       setError(err.message);
       setBusy(false);
     }
+  }
+
+  function enterDemo() {
+    setUsername(DEMO_USER);
+    setPassword(DEMO_PASSWORD);
+    enter(DEMO_USER, DEMO_PASSWORD);
+  }
+
+  function submit(e) {
+    e.preventDefault();
+    if (!username.trim() || !password) return setError('Completá usuario y contraseña');
+    enter(username.trim(), password);
   }
 
   return (
@@ -53,11 +57,11 @@ export default function Login() {
         <h2>Iniciar sesión</h2>
 
         {demo && (
-          <button type="button" className="demo-hint" onClick={fillDemo}>
+          <button type="button" className="demo-hint" onClick={enterDemo} disabled={busy}>
             <Sparkles size={16} />
             <span>
               <strong>Probá la demo</strong>
-              <small>Usuario <code>{DEMO_USER}</code> · contraseña <code>{DEMO_PASSWORD}</code></small>
+              <small>Entrás con un clic a tu propia copia: lo que cambies solo lo ves vos</small>
             </span>
           </button>
         )}
